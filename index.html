@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="甘肃简牍博物馆主题移动端 H5：简牍里的丝路文明与中华智慧" />
+  <title>简牍述千年｜甘肃简牍博物馆</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" />
+  <style>
+    :root {
+      --ink: #21180f;
+      --ink-soft: #5f4d3a;
+      --paper: #ece0c6;
+      --paper-light: #f8f0dd;
+      --gold: #a87f3c;
+      --gold-dark: #6f4c1f;
+      --red: #8c3226;
+      --blue: #3d5a6b;
+      --line: rgba(80, 55, 28, .22);
+      --shadow: 0 10px 26px rgba(60, 38, 18, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      background: #d8caa9;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      z-index: 0;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(92, 59, 31, .06) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(0deg, rgba(92, 59, 31, .04) 0 1px, transparent 1px 30px);
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 480px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #f3e9d1, #ecdfc2);
+      box-shadow: 0 0 60px rgba(62, 40, 20, .18);
+      overflow: hidden;
+    }
+
+    /* ===== 顶栏 ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(243, 233, 209, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+    .seal {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      background: var(--red);
+      color: #fff7e8;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4);
+    }
+    .nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 6px 9px;
+      white-space: nowrap;
+      border-left: 1px solid transparent;
+    }
+    .nav a:hover, .nav a.active { color: #fff; background: var(--gold-dark); }
+
+    /* ===== 封面 ===== */
+    .hero {
+      position: relative;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      padding: 26px 22px 32px;
+      color: #fff8ea;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(35, 24, 16, .18) 0%, rgba(35, 24, 16, .42) 46%, rgba(35, 24, 16, .95) 100%),
+        url("https://aka.doubaocdn.com/l/QJzyJMMZWd") center/cover no-repeat;
+      filter: saturate(.85) sepia(.12);
+      transform: scale(1.03);
+    }
+    .hero-mountain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      width: 100%;
+      height: 220px;
+      opacity: .55;
+    }
+    .hero-watermark {
+      position: absolute;
+      top: 70px;
+      right: 12px;
+      z-index: -1;
+      writing-mode: vertical-rl;
+      font-weight: 900;
+      font-size: 120px;
+      line-height: 1;
+      color: rgba(255, 236, 196, .12);
+      letter-spacing: .08em;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      letter-spacing: .24em;
+      color: #f4d7a7;
+    }
+    .hero-kicker::before { content: ""; width: 26px; height: 1px; background: #f4d7a7; }
+    h1 {
+      margin: 0;
+      font-weight: 900;
+      font-size: clamp(40px, 11vw, 56px);
+      line-height: 1.14;
+      letter-spacing: .12em;
+      text-shadow: 0 5px 22px rgba(0, 0, 0, .4);
+    }
+    .hero-sub {
+      margin: 16px 0 22px;
+      max-width: 340px;
+      font-size: 15px;
+      color: rgba(255, 248, 234, .88);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 18px;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: .1em;
+      transition: all .2s ease;
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { color: #fff8ea; background: var(--red); border-color: var(--red); }
+    .btn-ghost { color: #fff8ea; border: 1px solid rgba(255, 248, 234, .6); background: rgba(255, 255, 255, .06); }
+    .scroll-hint {
+      position: absolute;
+      right: 24px;
+      bottom: 20px;
+      writing-mode: vertical-rl;
+      font-size: 11px;
+      letter-spacing: .3em;
+      color: rgba(255, 248, 234, .65);
+    }
+
+    section { padding: 36px 20px; position: relative; }
+    .section-head { margin-bottom: 18px; position: relative; }
+    .section-head::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--red);
+      margin-right: 10px;
+      vertical-align: -2px;
+    }
+    .section-head::after {
+      content: attr(data-char);
+      position: absolute;
+      right: 4px;
+      top: -10px;
+      font-weight: 900;
+      font-size: 60px;
+      color: rgba(120, 80, 38, .09);
+      line-height: 1;
+      writing-mode: vertical-rl;
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gold-dark);
+      font-size: 11px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+    h2 { margin: 0; font-weight: 900; font-size: 27px; line-height: 1.3; letter-spacing: .1em; display: inline; }
+    .section-desc { margin: 10px 0 0; color: var(--ink-soft); font-size: 14px; }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0 0; }
+    .stat {
+      padding: 16px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .72);
+    }
+    .stat strong {
+      display: block;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .stat span { display: block; margin-top: 6px; color: var(--ink-soft); font-size: 12.5px; }
+
+    .quote-card {
+      margin-top: 18px;
+      padding: 22px 20px;
+      color: #fff6e5;
+      background: linear-gradient(135deg, #5a3d22, #3a2716);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border-left: 3px solid var(--gold);
+    }
+    .quote-card::before {
+      content: "简";
+      position: absolute;
+      right: -10px;
+      bottom: -34px;
+      font-weight: 900;
+      font-size: 130px;
+      color: rgba(255, 255, 255, .07);
+      line-height: 1;
+    }
+    .quote-card p { position: relative; margin: 0; font-size: 17px; letter-spacing: .06em; }
+    .quote-card small { position: relative; display: block; margin-top: 10px; color: rgba(255, 246, 229, .72); font-size: 12px; }
+
+    .timeline { position: relative; margin-top: 22px; padding-left: 24px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--gold), rgba(185, 133, 79, .12));
+    }
+    .time-item { position: relative; padding: 0 0 18px 10px; }
+    .time-item:last-child { padding-bottom: 0; }
+    .time-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 8px;
+      width: 11px;
+      height: 11px;
+      background: var(--paper-light);
+      border: 3px solid var(--gold);
+    }
+    .time-item h3 { margin: 0 0 4px; font-size: 16px; }
+    .time-item p { margin: 0; color: var(--ink-soft); font-size: 13.5px; }
+
+    /* ===== 四大展陈：紧凑两列 ===== */
+    .exhibit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .exhibit-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .82);
+      box-shadow: 0 8px 18px rgba(75, 48, 25, .08);
+    }
+    .exhibit-image { height: 128px; background-size: cover; background-position: center; position: relative; }
+    .exhibit-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(43, 33, 24, .55));
+    }
+    .exhibit-image span {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      z-index: 1;
+      color: #fff8ea;
+      font-size: 12.5px;
+      letter-spacing: .12em;
+    }
+    .exhibit-body { padding: 13px 14px; }
+    .exhibit-body h3 { margin: 0 0 6px; font-size: 16px; }
+    .exhibit-body p { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.7; }
+
+    .artifact-list { display: grid; gap: 12px; margin-top: 18px; }
+    .artifact {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 13px;
+      padding: 15px;
+      background: rgba(255, 250, 240, .78);
+      border: 1px solid var(--line);
+    }
+    .artifact-num {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      color: #fff8ea;
+      background: linear-gradient(145deg, var(--gold), var(--gold-dark));
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .artifact h3 { margin: 0 0 5px; font-size: 16px; }
+    .artifact p { margin: 0; color: var(--ink-soft); font-size: 13px; }
+    .artifact .artifact-meta {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 3px 9px;
+      color: var(--gold-dark);
+      background: rgba(179, 137, 74, .13);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .artifact p + p { margin-top: 8px; }
+    .artifact .artifact-highlight {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-left: 3px solid var(--red);
+      background: rgba(143, 53, 39, .06);
+      color: #5f392d;
+      font-size: 12.5px;
+    }
+    .artifact.photo-card { grid-template-columns: 1fr; padding: 0; overflow: hidden; }
+    .artifact.photo-card .artifact-photo {
+      position: relative;
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .artifact.photo-card .artifact-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(43, 33, 24, .05), rgba(43, 33, 24, .62));
+    }
+    .artifact.photo-card .artifact-photo span {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      z-index: 1;
+      color: #fff8ea;
+      font-size: 12.5px;
+      letter-spacing: .08em;
+    }
+    .artifact.photo-card .artifact-content { padding: 16px; }
+    .artifact.photo-card h3 { font-size: 19px; }
+    .artifact.photo-card .artifact-meta { margin-bottom: 10px; }
+
+    .case-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 16px;
+      color: var(--gold-dark);
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-align: center;
+    }
+    .case-divider::before,
+    .case-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    /* ===== 影像 ===== */
+    .video-story {
+      margin: 18px 0 8px;
+      padding: 20px 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .86);
+      box-shadow: var(--shadow);
+    }
+    .video-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      color: #fff8ea;
+      background: var(--gold-dark);
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+    .video-story h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.4; }
+    .video-story > p { margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px; }
+    .video-story video { width: 100%; max-height: 300px; background: #211811; }
+    .video-note { margin-top: 10px; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+
+    /* ===== 问答 ===== */
+    .quiz {
+      margin-top: 18px;
+      padding: 20px 16px;
+      background: #fff8ea;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .quiz h3 { margin: 0 0 8px; font-size: 18px; }
+    .quiz-question { margin: 16px 0 12px; font-size: 15px; font-weight: 700; }
+    .options { display: grid; gap: 9px; }
+    .option {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #fffdf7;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .option:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .option.correct { border-color: #5f7b46; background: #edf4e6; color: #365222; }
+    .option.wrong { border-color: var(--red); background: #fae9e4; color: #7d2e22; }
+    .quiz-feedback { min-height: 26px; margin: 12px 0 0; color: var(--gold-dark); font-size: 13.5px; }
+    .quiz-progress { margin-top: 14px; height: 6px; overflow: hidden; background: #e8d9c1; }
+    .quiz-progress i {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--red));
+      transition: width .35s ease;
+    }
+
+    .visit {
+      background:
+        linear-gradient(180deg, rgba(123, 77, 40, .08), rgba(123, 77, 40, .14)),
+        url("https://aka.doubaocdn.com/l/3Ob3XuTWUb") center/cover fixed no-repeat;
+    }
+    .visit-card {
+      padding: 20px 18px;
+      background: rgba(255, 250, 240, .92);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .visit-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .visit-row:last-child { border-bottom: 0; }
+    .visit-row b { color: var(--gold-dark); font-size: 13.5px; }
+    .visit-row span { color: var(--ink); font-size: 13.5px; }
+    .visit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .visit-actions a { text-align: center; padding: 12px 10px; text-decoration: none; font-size: 13px; }
+    .visit-actions .primary { color: #fff; background: var(--red); }
+    .visit-actions .secondary { color: var(--gold-dark); border: 1px solid var(--gold); }
+
+    .note { margin-top: 14px; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+    footer {
+      padding: 30px 22px 42px;
+      text-align: center;
+      color: rgba(43, 33, 24, .62);
+      font-size: 12px;
+      background: #e2d2b4;
+      border-top: 1px solid var(--line);
+    }
+    footer .footer-title { margin-bottom: 8px; color: var(--ink); font-weight: 700; font-size: 15px; letter-spacing: .16em; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* 子元素错落入场（仅在 JS 启用时隐藏，避免脚本失败后内容不可见） */
+    body.js .reveal-child { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,.61,.36,1); }
+    body.js .reveal-child.in { opacity: 1; transform: none; }
+
+    /* 封面入场 */
+    @keyframes heroFadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    .hero > div { animation: heroFadeUp .9s ease .15s both; }
+    .hero-watermark, .hero-mountain { animation: heroFadeUp 1.1s ease both; }
+
+    /* 下滑提示呼吸浮动 */
+    @keyframes hintBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+    .scroll-hint { animation: hintBounce 2.2s ease-in-out infinite; }
+
+    /* 卡片悬浮 / 点按反馈 */
+    .exhibit-card, .artifact, .g-card, .toc-item, .video-story, .visit-card { transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
+    @media (hover: hover) {
+      .exhibit-card:hover, .artifact:hover, .g-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(60, 38, 18, .16); }
+    }
+    .exhibit-card:active, .artifact:active, .g-card:active, .toc-item:active { transform: translateY(-2px); }
+    .toc-arrow { transition: transform .2s ease; }
+    .toc-item:hover .toc-arrow { transform: translateX(4px); }
+
+    /* 光框弹出 */
+    .lightbox figure { animation: heroFadeUp .3s ease both; }
+
+    /* ===== 目录 ===== */
+    .toc-list { display: grid; gap: 10px; }
+    .toc-item {
+      display: grid;
+      grid-template-columns: 48px 1fr 22px;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .72);
+      text-decoration: none;
+      color: var(--ink);
+      transition: all .2s ease;
+    }
+    .toc-item:active { transform: scale(.98); }
+    .toc-num {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: #fff8ea;
+      background: linear-gradient(145deg, var(--gold), var(--gold-dark));
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .toc-text b { display: block; font-size: 16px; letter-spacing: .06em; }
+    .toc-text small {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .toc-arrow { color: var(--gold-dark); font-size: 18px; }
+
+    /* ===== 实拍图：紧凑两列瀑布流，完整不裁切 ===== */
+    .gallery-grid { columns: 2; column-gap: 10px; margin-top: 18px; }
+    .g-card {
+      break-inside: avoid;
+      margin-bottom: 10px;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .g-card.wide { column-span: auto; }
+    .g-photo { width: 100%; overflow: hidden; background: #2b2118; border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(60, 38, 18, .14); }
+    .g-photo img { width: 100%; height: auto; display: block; transition: transform .5s ease; }
+    @media (hover: hover) {
+      .g-card:hover .g-photo img { transform: scale(1.05); }
+    }
+    .g-card:active .g-photo img { transform: scale(1.03); }
+
+    /* ===== 放大预览 ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background: rgba(28, 19, 12, .92);
+    }
+    .lightbox.open { display: grid; }
+    .lightbox figure { max-width: 480px; width: 100%; margin: 0; }
+    .lightbox img { width: 100%; max-height: 74vh; object-fit: contain; background: #000; }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* ===== 案例录音 ===== */
+    .case-audio {
+      margin-top: 14px;
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(143, 53, 39, .20);
+      background: linear-gradient(135deg, rgba(143, 53, 39, .07), rgba(179, 137, 74, .09)), #fffaf0;
+    }
+    .case-audio-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .case-audio-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      color: #fff8ea;
+      background: var(--red);
+      font-size: 11.5px;
+      letter-spacing: .1em;
+    }
+    .case-audio-head small { color: var(--ink-soft); font-size: 12px; }
+    .case-audio audio { width: 100%; height: 42px; }
+    .case-audio-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.75; }
+
+    /* ===== 文物故事版块（暖米色，不压暗） ===== */
+    #treasure {
+      background: linear-gradient(165deg, #efe4cc 0%, #e7d6b4 100%);
+    }
+    #treasure .artifact.photo-card .artifact-content { background: rgba(255, 250, 240, .55); }
+
+    @media (min-width: 520px) {
+      .hero { min-height: 660px; }
+      h1 { font-size: 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .reveal-child { opacity: 1; transform: none; transition: none; }
+      * { animation: none !important; }
+    }
+
+    </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal">简牍</span>
+        <span>甘肃简牍博物馆</span>
+      </div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#toc">目录</a>
+        <a href="#intro">初识</a>
+        <a href="#exhibit">展厅</a>
+        <a href="#gallery">实拍</a>
+        <a href="#videoStory">影像</a>
+        <a href="#treasure">文物</a>
+        <a href="#quiz">问答</a>
+        <a href="#visit">参观</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-bg" role="img" aria-label="甘肃简牍博物馆建筑外观"></div>
+        <div class="hero-watermark">牍</div>
+        <svg class="hero-mountain" viewBox="0 0 480 220" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 160 L70 110 L130 150 L200 88 L270 142 L340 100 L410 148 L480 118 L480 220 L0 220 Z" fill="rgba(60,42,24,.55)"/>
+          <path d="M0 186 L90 150 L170 178 L250 140 L330 176 L410 148 L480 176 L480 220 L0 220 Z" fill="rgba(38,27,16,.7)"/>
+          <path d="M200 88 L270 142 M340 100 L410 148" stroke="rgba(230,200,140,.35)" stroke-width="1" fill="none"/>
+        </svg>
+        <div>
+          <div class="hero-kicker">汉简之乡 · 丝路记忆</div>
+          <h1>简牍述千年<br />笔墨载丝路</h1>
+          <p class="hero-sub">
+            从一枚木简出发，看见汉代边塞的驿置、书信、商旅与日常生活。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#intro">开始云游</a>
+            <a class="btn btn-ghost" href="#toc">浏览目录</a>
+            <a class="btn btn-ghost" href="#visit">参观信息</a>
+          </div>
+        </div>
+        <div class="scroll-hint">向下滑动</div>
+      </section>
+
+      <!-- ===== 目录（封面之下，点击平滑跳转） ===== -->
+      <section id="toc" class="reveal">
+        <div class="section-head" data-char="目">
+          <span class="eyebrow">CONTENTS</span>
+          <h2>目录</h2>
+          <p class="section-desc">点击下方标题，即可平滑滚动到对应版块。</p>
+        </div>
+        <nav class="toc-list" aria-label="目录跳转">
+          <a class="toc-item" href="#intro">
+            <span class="toc-num">01</span>
+            <span class="toc-text"><b>初识博物馆</b><small>About the Museum</small></span>
+            <span class="toc-arrow">→</span>
+          </a>
+          <a class="toc-item" href="#exhibit">
+            <span class="toc-num">02</span>
+            <span class="toc-text"><b>四大展陈</b><small>Permanent Exhibition</small></span>
+            <span class="toc-arrow">→</span>
+          </a>
+          <a class="toc-item" href="#gallery">
+            <span class="toc-num">03</span>
+            <span class="toc-text"><b>展厅实拍</b><small>Field Gallery</small></span>
+            <span class="toc-arrow">→</span>
+          </a>
+          <a class="toc-item" href="#videoStory">
+            <span class="toc-num">04</span>
+            <span class="toc-text"><b>现场影像</b><small>Field Video</small></span>
+            <span class="toc-arrow">→</span>
+          </a>
+          <a class="toc-item" href="#treasure">
+            <span class="toc-num">05</span>
+            <span class="toc-text"><b>重点案例与文物故事</b><small>Highlights</small></span>
+            <span class="toc-arrow">→</span>
+          </a>
+          <a class="toc-item" href="#quiz">
+            <span class="toc-num">06</span>
+            <span class="toc-text"><b>简牍小问答</b><small>Quick Quiz</small></span>
+            <span class="toc-arrow">→</span>
+          </a>
+          <a class="toc-item" href="#visit">
+            <span class="toc-num">07</span>
+            <span class="toc-text"><b>参观指南</b><small>Visit Information</small></span>
+            <span class="toc-arrow">→</span>
+          </a>
+        </nav>
+      </section>
+
+      <section id="intro" class="reveal">
+        <div class="section-head" data-char="藏">
+          <span class="eyebrow">ABOUT THE MUSEUM</span>
+          <h2>一座收藏汉代记忆的博物馆</h2>
+          <p class="section-desc">
+            甘肃简牍博物馆是目前全国汉简藏量最大的专题博物馆，也是全国唯一的省级简牍类专题博物馆，集简牍收藏、保护、研究、展示、教学于一体。
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>近 4 万枚</strong>
+            <span>简牍藏品，涵盖秦、汉、魏晋等时期</span>
+          </div>
+          <div class="stat">
+            <strong>50129 件/组</strong>
+            <span>馆藏各类文物，含简牍及相伴出土器物</span>
+          </div>
+          <div class="stat">
+            <strong>国家一级</strong>
+            <span>博物馆，珍贵文物占比居甘肃全省首位</span>
+          </div>
+          <div class="stat">
+            <strong>2023 年</strong>
+            <span>新馆正式开放，基本陈列“简述中国”获奖</span>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <p>“简牍是纸张普及以前，中国文字传播的重要载体。”</p>
+          <small>—— 甘肃简牍博物馆相关介绍</small>
+        </div>
+
+        <div class="timeline" aria-label="简牍历史时间线">
+          <div class="time-item">
+            <h3>二十世纪初</h3>
+            <p>甘肃等地陆续出土大量简牍，简牍与敦煌文献、殷墟甲骨、明清档案并称二十世纪初中国古文献的重要发现。</p>
+          </div>
+          <div class="time-item">
+            <h3>2012 年</h3>
+            <p>甘肃简牍博物馆成立，承担简牍收藏、保护、整理研究和展示利用等工作。</p>
+          </div>
+          <div class="time-item">
+            <h3>2023 年 9 月</h3>
+            <p>位于兰州的新馆正式开馆，千余枚珍贵简牍集中亮相，“简述中国”基本陈列面向公众开放。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="exhibit" class="reveal">
+        <div class="section-head" data-char="陈">
+          <span class="eyebrow">PERMANENT EXHIBITION</span>
+          <h2>“简述中国”四大展陈</h2>
+          <p class="section-desc">
+            展览从简牍发现的历史、丝路故事、边塞日常生活和书法艺术四个维度，让沉睡的文字重新讲述中国。
+          </p>
+        </div>
+
+        <div class="exhibit-grid">
+          <article class="exhibit-card">
+            <div class="exhibit-image" style="background-image:url('https://aka.doubaocdn.com/l/ZydwueTTzw')">
+              <span>简牍时代</span>
+            </div>
+            <div class="exhibit-body">
+              <h3>简牍时代</h3>
+              <p>认识简牍的制作、编联、书写与保存，了解甘肃简牍的发现、整理和研究历程。</p>
+            </div>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="exhibit-image" style="background-image:url('https://aka.doubaocdn.com/l/heTndQIcUS')">
+              <span>简述丝路</span>
+            </div>
+            <div class="exhibit-body">
+              <h3>简述丝路</h3>
+              <p>从驿置、里程、使者往来和商贸记录中，看见汉代丝绸之路的交通网络与文明交流。</p>
+            </div>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="exhibit-image" style="background-image:url('https://aka.doubaocdn.com/l/KJXLApWCqB')">
+              <span>边塞人家</span>
+            </div>
+            <div class="exhibit-body">
+              <h3>边塞人家</h3>
+              <p>通过书信、账簿、律令和生活记录，还原河西汉塞吏卒的工作、家庭与日常。</p>
+            </div>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="exhibit-image" style="background-image:url('https://aka.doubaocdn.com/l/kOEfB9VJrA')">
+              <span>书于简帛</span>
+            </div>
+            <div class="exhibit-body">
+              <h3>书于简帛</h3>
+              <p>观察隶书的形成与演变，感受简牍书法的笔意、章法和书写节奏。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 展厅实拍 ===== -->
+      <section id="gallery" class="reveal">
+        <div class="section-head" data-char="览">
+          <span class="eyebrow">FIELD GALLERY</span>
+          <h2>展厅实拍</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="g-card wide">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DHKfbfv51oA770xBprKcr0TMnRg" alt="甘肃简牍博物馆馆内荣誉资质墙" /></div>
+          </figure>
+
+          <figure class="g-card">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uy6ub1dLDozNCzxN5DGctNAcntd" alt="诵读经典单元展陈" /></div>
+          </figure>
+
+          <figure class="g-card">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nw3gbUalSoFfFtxkmQycHQ56nQf" alt="简述丝路主题墙" /></div>
+          </figure>
+
+          <figure class="g-card">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B4MqbAACyoji3dx0cn8cYlyDnnf" alt="展厅历史故事连环画墙" /></div>
+          </figure>
+
+          <figure class="g-card">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QCVPbHqDvosX1LxmAZcc1Bp4n5g" alt="博物馆馆外墙面海报" /></div>
+          </figure>
+
+          <figure class="g-card">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VR9Jb348DohfdwxJtvDcdkR6nsb" alt="第一单元何谓简牍展板" /></div>
+          </figure>
+
+          <figure class="g-card">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T2TDbLSL4oFEuKxG0TScZIAsnOe" alt="展柜中的流沙坠简影印本" /></div>
+          </figure>
+
+          <figure class="g-card wide">
+            <div class="g-photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GJgLb6UffowCOQxfSyncgk0JnGc" alt="甘肃简牍出土地点分布示意图" /></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 现场影像 ===== -->
+      <section id="videoStory" class="reveal">
+        <div class="section-head" data-char="影">
+          <span class="eyebrow">FIELD VIDEO</span>
+          <h2>现场影像 · 走进博物馆</h2>
+          <p class="section-desc">用镜头记录展厅环境、文物展陈与参观现场，让文字里的简牍故事更有临场感。</p>
+        </div>
+
+        <div class="video-story">
+          <span class="video-badge">展厅影像</span>
+          <h3>甘肃简牍博物馆实拍短片</h3>
+          <p>一分钟展厅短片，带你走进博物馆的展陈与参观现场。</p>
+
+          <video controls preload="metadata" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EliBbPuU9o6hURxf5GbcuDwGnka" aria-label="甘肃简牍博物馆实拍视频">
+            您的浏览器不支持视频播放，可更换浏览器打开。
+          </video>
+
+          <p class="video-note">视频时长约 1 分钟，记录展厅环境与展陈现场。</p>
+        </div>
+      </section>
+
+      <section id="treasure" class="reveal">
+        <div class="section-head" data-char="牍">
+          <span class="eyebrow">HIGHLIGHTS</span>
+          <h2>值得停留的简牍故事</h2>
+          <p class="section-desc">这些文物不只是“古老的文字”，也是汉代国家治理、交通往来和普通人生活的直接证据。</p>
+        </div>
+
+        <div class="artifact-list">
+          <article class="artifact">
+            <div class="artifact-num">01</div>
+            <div>
+              <h3>居延里程简</h3>
+              <p>记载从长安至张掖郡沿线二十个驿置的名称与间隔里程，为研究汉代交通和丝路路线提供重要材料。</p>
+            </div>
+          </article>
+
+          <article class="artifact">
+            <div class="artifact-num">02</div>
+            <div>
+              <h3>悬泉里程简</h3>
+              <p>记录武威郡至敦煌郡沿线驿置信息，与居延里程简共同勾勒汉代丝绸之路东段的重要节点。</p>
+            </div>
+          </article>
+
+          <article class="artifact">
+            <div class="artifact-num">03</div>
+            <div>
+              <h3>《四时月令诏条》</h3>
+              <p>保存了汉代关于时令、农事、生态保护等方面的诏令内容，是观察古代制度与自然观念的重要文献。</p>
+            </div>
+          </article>
+
+          <article class="artifact">
+            <div class="artifact-num">04</div>
+            <div>
+              <h3>康居王使者册</h3>
+              <p>出土于敦煌悬泉置遗址，以完整册书形式记录西域使者往来、贡物评估和公文流转，是丝路交流的生动见证。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="case-divider">重点案例 · 两枚里程简</div>
+
+        <div class="artifact-list">
+          <article class="artifact photo-card">
+            <div class="artifact-photo" style="background-image:url('https://aka.doubaocdn.com/l/eEchup9Y2k')" role="img" aria-label="甘肃简牍博物馆展厅中的居延里程简">
+              <span>居延里程简 · 展厅现场</span>
+            </div>
+            <div class="artifact-content">
+              <h3>居延里程简：写在木简上的汉代驿路地图</h3>
+              <span class="artifact-meta">1974 年出土于居延破城子遗址</span>
+              <p>居延里程简出土于今内蒙古自治区额济纳旗破城子遗址，详细记载了从汉代都城长安出发，至张掖郡沿线二十个驿置的名称和间隔里程。</p>
+              <p>它不只是一份普通的交通记录，更像一张写在木简上的“汉代驿路地图”。驿置是古代传递文书、接待使者和商旅的重要站点，驿站之间的距离、道路走向和通行时间，都能从简文中得到印证。</p>
+              <div class="artifact-highlight">
+                这枚简与悬泉里程简相互衔接，共同勾勒出汉代丝绸之路东段从长安到敦煌的重要线路，也为研究汉代河西地区的交通体系、邮驿制度和丝路贸易提供了珍贵的实物材料。
+              </div>
+
+              <div class="case-audio">
+                <div class="case-audio-head">
+                  <span class="case-audio-badge">案例录音</span>
+                  <small>讲解录音 · 边听边看</small>
+                </div>
+                <audio controls preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C7pSbkKp1oa9OexY98CcLGIXnIg" aria-label="居延里程简案例录音"></audio>
+              </div>
+            </div>
+          </article>
+
+          <article class="artifact photo-card">
+            <div class="artifact-photo" style="background-image:url('https://aka.doubaocdn.com/l/Vk4AarmyrB')" role="img" aria-label="甘肃简牍博物馆馆藏的悬泉里程简">
+              <span>悬泉里程简 · 馆藏文物</span>
+            </div>
+            <div class="artifact-content">
+              <h3>悬泉里程简：河西走廊上的丝路驿站档案</h3>
+              <span class="artifact-meta">1990 年出土于敦煌悬泉置遗址</span>
+              <p>悬泉里程简出土于敦煌悬泉置遗址，记载了武威郡至敦煌郡沿线多个驿置的名称和距离。悬泉置是汉代河西走廊上的重要驿置，也是丝绸之路的重要节点。</p>
+              <p>悬泉置遗址出土的大量简牍，记录了使者往来、官员接待、物资转运、马匹饲养和文书传递等日常事务。悬泉里程简则从交通路线的角度，补充了汉代河西走廊驿置网络的具体布局。</p>
+              <div class="artifact-highlight">
+                把两枚里程简放在一起看，就会发现汉代丝绸之路并不是一条模糊的“商路”，而是由一个个驿站、一段段里程和一套套管理制度连接起来的交通网络。简牍上的文字，让两千多年前的出行、运输和国家治理变得具体可感。
+              </div>
+
+              <div class="case-audio">
+                <div class="case-audio-head">
+                  <span class="case-audio-badge">案例录音</span>
+                  <small>讲解录音 · 边听边看</small>
+                </div>
+                <audio controls preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R8uAbcJlToJJ3CxGITMcZlzhnSd" aria-label="悬泉里程简案例录音"></audio>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="quiz" class="reveal">
+        <div class="section-head" data-char="问">
+          <span class="eyebrow">QUICK QUIZ</span>
+          <h2>简牍小问答</h2>
+          <p class="section-desc">看完展览，来检验一下你记住了多少。</p>
+        </div>
+
+        <div class="quiz" id="quizBox">
+          <h3 id="quizTitle">第 1 题</h3>
+          <p class="quiz-question" id="quizQuestion"></p>
+          <div class="options" id="quizOptions"></div>
+          <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+          <div class="quiz-progress"><i id="quizBar"></i></div>
+        </div>
+      </section>
+
+      <section id="visit" class="reveal visit">
+        <div class="section-head" data-char="行">
+          <span class="eyebrow">VISIT INFORMATION</span>
+          <h2>参观指南</h2>
+          <p class="section-desc">免费开放，建议提前通过官方渠道实名预约。</p>
+        </div>
+
+        <div class="visit-card">
+          <div class="visit-row">
+            <b>地址</b>
+            <span>甘肃省兰州市七里河区银滩南路 12 号</span>
+          </div>
+          <div class="visit-row">
+            <b>开放时间</b>
+            <span>周二至周日 9:00—17:00，16:30 停止入馆；周一闭馆，国家法定节假日安排以官方公告为准。</span>
+          </div>
+          <div class="visit-row">
+            <b>预约方式</b>
+            <span>关注“甘肃简牍博物馆”微信公众号，或使用甘肃简牍博物馆小程序预约。</span>
+          </div>
+          <div class="visit-row">
+            <b>交通参考</b>
+            <span>轨道交通 1 号线马滩站 A/D 口；公交可参考 88 路、165 路、F32 路至兰州老街站附近。</span>
+          </div>
+          <div class="visit-row">
+            <b>咨询电话</b>
+            <span>0931-7920666、0931-7830666</span>
+          </div>
+
+          <div class="visit-actions">
+            <a class="primary" href="https://www.jiandumuseum.cn/homepage" target="_blank" rel="noopener">官方网站</a>
+            <a class="secondary" href="https://uri.amap.com/search?keyword=%E7%94%98%E8%82%83%E7%AE%80%E7%8A%92%E5%8D%9A%E7%89%A9%E9%A6%86" target="_blank" rel="noopener">地图导航</a>
+          </div>
+        </div>
+
+        <p class="note">
+          注：开放时间、预约规则、临时展览及交通信息可能调整，出行前请以甘肃简牍博物馆官方公告为准。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-title">简牍述千年 · 笔墨载丝路</div>
+      <div>制作：李欣桐 张乐乐 韵佳祎</div>
+      <div style="margin-top:8px;">资料来源：甘肃简牍博物馆官网、全国博物馆年度报告信息系统、甘肃省文物局等公开信息</div>
+    </footer>
+  </div>
+
+  <!-- ===== 图片放大预览 ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">✕</button>
+    <figure>
+      <img id="lightboxImg" src="" alt="实拍图放大预览" />
+    </figure>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "甘肃简牍博物馆的基本陈列名称是什么？",
+        options: ["简述中国", "丝路敦煌", "汉塞长风", "笔墨千年"],
+        answer: 0,
+        explain: "“简述中国”是该馆基本陈列，曾获 2023 年度全国博物馆十大陈列展览精品奖。"
+      },
+      {
+        q: "下列哪一组简牍最能帮助还原汉代丝路驿置路线？",
+        options: ["私人书信", "里程简", "丧葬简", "历法简"],
+        answer: 1,
+        explain: "居延里程简和悬泉里程简记录了驿置名称与间隔里程，是研究丝路交通的重要材料。"
+      },
+      {
+        q: "甘肃简牍博物馆目前的开放安排是？",
+        options: ["全年无休", "周二至周日开放，周一闭馆", "仅周末开放", "仅工作日开放"],
+        answer: 1,
+        explain: "常规开放时间为周二至周日 9:00—17:00，16:30 停止入馆；法定节假日安排以官方公告为准。"
+      },
+      {
+        q: "甘肃简牍博物馆位于哪里？",
+        options: ["兰州市城关区", "兰州市七里河区", "兰州市安宁区", "兰州市西固区"],
+        answer: 1,
+        explain: "馆址为兰州市七里河区银滩南路 12 号。"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    const title = document.getElementById("quizTitle");
+    const question = document.getElementById("quizQuestion");
+    const optionsBox = document.getElementById("quizOptions");
+    const feedback = document.getElementById("quizFeedback");
+    const bar = document.getElementById("quizBar");
+
+    function renderQuestion() {
+      const item = questions[current];
+      title.textContent = `第 ${current + 1} 题 / 共 ${questions.length} 题`;
+      question.textContent = item.q;
+      feedback.textContent = "";
+      bar.style.width = `${(current / questions.length) * 100}%`;
+      optionsBox.innerHTML = "";
+
+      item.options.forEach((text, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.type = "button";
+        btn.textContent = `${String.fromCharCode(65 + index)}. ${text}`;
+        btn.addEventListener("click", () => choose(index, btn));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function choose(index, btn) {
+      const item = questions[current];
+      const buttons = [...optionsBox.querySelectorAll(".option")];
+      buttons.forEach(b => b.disabled = true);
+
+      if (index === item.answer) {
+        score += 1;
+        btn.classList.add("correct");
+        feedback.textContent = `回答正确。${item.explain}`;
+      } else {
+        btn.classList.add("wrong");
+        buttons[item.answer].classList.add("correct");
+        feedback.textContent = `正确答案是 ${String.fromCharCode(65 + item.answer)}。${item.explain}`;
+      }
+
+      bar.style.width = `${((current + 1) / questions.length) * 100}%`;
+
+      setTimeout(() => {
+        current += 1;
+        if (current < questions.length) {
+          renderQuestion();
+        } else {
+          title.textContent = "问答完成";
+          question.textContent = `你答对了 ${score} / ${questions.length} 题。`;
+          optionsBox.innerHTML = "";
+          feedback.textContent = score === questions.length
+            ? "简牍知识掌握得很扎实，可以准备去馆里实地看看了。"
+            : "可以回到上方展厅再浏览一遍，然后重新挑战。";
+          const restart = document.createElement("button");
+          restart.className = "option";
+          restart.type = "button";
+          restart.textContent = "重新答题";
+          restart.addEventListener("click", () => {
+            current = 0;
+            score = 0;
+            renderQuestion();
+          });
+          optionsBox.appendChild(restart);
+        }
+      }, 1800);
+    }
+
+    renderQuestion();
+
+    document.body.classList.add("js");
+    const CHILD_SEL = ".stat, .exhibit-card, .artifact, .toc-item, .g-card, .video-story, .quiz, .visit-card, .time-item, .case-divider";
+    document.querySelectorAll(".reveal").forEach(sec => {
+      sec.querySelectorAll(CHILD_SEL).forEach(c => c.classList.add("reveal-child"));
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const sec = entry.target;
+          sec.classList.add("show");
+          const kids = [...sec.querySelectorAll(".reveal-child")];
+          kids.forEach((c, i) => {
+            c.style.transitionDelay = Math.min(i * 80, 400) + "ms";
+            c.classList.add("in");
+          });
+          revealObserver.unobserve(sec);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const navLinks = [...document.querySelectorAll(".nav a")];
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute("href")));
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === id));
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach(section => section && sectionObserver.observe(section));
+
+    /* ===== 目录条目：平滑滚动到对应版块 ===== */
+    document.querySelectorAll(".toc-item").forEach(item => {
+      item.addEventListener("click", (e) => {
+        const target = item.getAttribute("href");
+        const el = document.querySelector(target);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    /* ===== 实拍图放大预览 ===== */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+    document.querySelectorAll(".g-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        if (!img) return;
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      });
+    });
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
